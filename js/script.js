@@ -260,9 +260,10 @@ function animate() {
     })
 }
 
-window.addEventListener('click', (event) => {
+// Fonction pour gérer le tir (souris ou tactile)
+function shoot(clientX, clientY) {
     if (!gameStarted || gameOver || gameWon || isPaused) return;
-    const angle = Math.atan2(event.clientY - player.y, event.clientX - player.x)
+    const angle = Math.atan2(clientY - player.y, clientX - player.x)
     const speed = 7
     const velocity = {
         x: Math.cos(angle) * speed,
@@ -275,4 +276,19 @@ window.addEventListener('click', (event) => {
         'cyan',
         velocity,
     ))
+}
+
+// Gestion de la souris (PC)
+window.addEventListener('click', (event) => {
+    shoot(event.clientX, event.clientY);
 });
+
+// Gestion du tactile (Téléphones / Tablettes)
+window.addEventListener('touchstart', (event) => {
+    // Empêche le comportement par défaut (zoom, défilement)
+    event.preventDefault();
+    if (event.touches.length > 0) {
+        const touch = event.touches[0];
+        shoot(touch.clientX, touch.clientY);
+    }
+}, { passive: false });
